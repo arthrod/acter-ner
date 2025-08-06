@@ -5,9 +5,9 @@ import csv
 import os
 from pathlib import Path
 from typing import List, Optional, Tuple
-import random
 
 from utils import convert_tokenized_sent_to_str
+import secrets
 
 
 class SentenceTokens:
@@ -123,7 +123,7 @@ class IOBDatasetProcessor:
         self.test_size = test_size
         self.val_size = val_size
         self.seed = seed
-        random.seed(seed)
+        secrets.SystemRandom().seed(seed)
 
         # Create output directories if they don't exist
         self.train_output.parent.mkdir(parents=True, exist_ok=True)
@@ -227,7 +227,7 @@ class IOBDatasetProcessor:
         Returns:
             Tuple of (train_sentences, val_sentences, test_sentences)
         """
-        random.shuffle(sentences)
+        secrets.SystemRandom().shuffle(sentences)
 
         test_idx = int(len(sentences) * (1 - self.test_size))
         val_idx = int(test_idx * (1 - self.val_size))
