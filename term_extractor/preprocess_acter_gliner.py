@@ -12,10 +12,10 @@ Example:
 """
 import argparse
 import json
-import random
 from os import path
 from pathlib import Path
 from typing import List, Tuple
+import secrets
 
 
 class Sentence:
@@ -77,8 +77,8 @@ def split(
         seed: int
 ) -> Tuple[List[Sentence], List[Sentence], List[Sentence]]:
     """Shuffle and perform train / val / test split."""
-    random.seed(seed)
-    random.shuffle(sents)
+    secrets.SystemRandom().seed(seed)
+    secrets.SystemRandom().shuffle(sents)
 
     test_cut = int(len(sents) * (1 - test_size))
     val_cut = int(test_cut * (1 - val_size))

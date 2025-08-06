@@ -1,6 +1,4 @@
 """Training script for NER using Spacy."""
-
-import random
 from pathlib import Path
 from typing import List, Tuple, Optional
 import spacy
@@ -8,6 +6,7 @@ from spacy.tokens import Doc, DocBin
 from spacy.training import Example
 import typer
 from wasabi import msg
+import secrets
 
 
 class IOBDataConverter:
@@ -182,7 +181,7 @@ def train_ner(
         optimizer = nlp.begin_training()
 
         for itn in range(n_iter):
-            random.shuffle(train_examples)
+            secrets.SystemRandom().shuffle(train_examples)
             losses = {}
 
             # Batch up the examples
